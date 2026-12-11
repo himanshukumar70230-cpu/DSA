@@ -12,19 +12,15 @@ class Solution {
 public:
     ListNode* middleNode(ListNode* head) {
         int size = 0;
-        ListNode*t = head;
-        while(t!=NULL){
+        ListNode*ts = head;
+        while(ts!=NULL){
             size++;
-            t = t->next;
+            ts = ts->next;
         }
-        cout<<size<<endl;
-        ListNode*temp = head;
-        
+        ts = head;
         for(int i = 0;i<size/2;i++){
-            temp = temp->next;
+            ts = ts->next;
         }
-        
-       return temp;
-        
+        return ts;
     }
 };
