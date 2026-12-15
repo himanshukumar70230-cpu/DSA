@@ -11,12 +11,16 @@
 class Solution {
 public:
     ListNode* middleNode(ListNode* head) {
-        ListNode*slow = head;
-        ListNode*fast = head;
-        while(fast!=NULL && fast->next!=NULL){
-            slow = slow->next;
-            fast = fast->next->next;
+        int size = 0;
+        ListNode*temp = head;
+        while(temp!=NULL){
+            temp = temp->next;
+            size++;
         }
-        return slow;
+        ListNode*ts = head;
+        for(int i = 0;i<size/2;i++){
+            ts = ts->next;
+        }
+        return ts;
     }
 };
