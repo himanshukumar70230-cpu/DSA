@@ -10,19 +10,25 @@
  */
 class Solution {
 public:
-    ListNode* removeNthFromEnd(ListNode* head, int n) {
-        ListNode*ts = head;
+    int sizeOf(ListNode*head){
+        ListNode*temp = head;
         int size = 0;
-        while(ts!=NULL){
+        while(temp!=NULL){
+            temp = temp->next;
             size++;
-            ts = ts->next;
         }
+        return size;
+    }
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        int size = sizeOf(head);
+        int tSize = size-n;
+        ListNode*ts = head;
         if(n == size) return head->next;
-        ts = head;
-        for(int i = 0;i<(size-n)-1;i++){
+        for(int i = 1;i<tSize;i++){
             ts = ts->next;
         }
-        ts->next = ts->next->next;
+        cout<<ts->val<<endl;
+        if(ts->next != NULL)ts->next = ts->next->next;
         return head;
     }
 };
